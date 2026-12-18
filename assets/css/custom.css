@@ -397,3 +397,77 @@ header.sticky input[type="search"]::placeholder {
     transition: none;
   }
 }
+
+/* Refresh: espacios privados, con la distribución original de cada rol. */
+.workspace-sidebar {
+  background: linear-gradient(165deg, #1b171c, #100d10 75%);
+}
+.workspace-nav-link {
+  border-radius: 0 9px 9px 0;
+  color: #aaa1a7;
+  min-height: 44px;
+}
+.workspace-nav-link.is-active {
+  background: linear-gradient(90deg, rgba(232,137,80,.14), rgba(232,137,80,.035));
+}
+.workspace-nav-link:not(.is-active):hover {
+  background: rgba(245,240,232,.045);
+  color: #f5f0e8;
+}
+[data-workspace] [data-workspace-title] {
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+.workspace-main {
+  background: radial-gradient(ellipse at 100% 0%, rgba(116,74,99,.07), transparent 32rem);
+}
+.workspace-main :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45),
+.workspace-context :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45) {
+  color: #aaa1a7;
+}
+.workspace-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea) {
+  border-radius: 8px;
+}
+.workspace-main :is(input, textarea)::placeholder {
+  color: #aaa1a7;
+}
+.workspace-main :is(input, select, textarea):focus-visible {
+  outline-offset: 1px;
+}
+.workspace-main table {
+  font-variant-numeric: tabular-nums;
+}
+.workspace-main tbody tr {
+  transition: background-color 180ms ease;
+}
+.workspace-main tbody tr:hover {
+  background-color: rgba(245,240,232,.035);
+}
+.workspace-main thead {
+  background-color: rgba(245,240,232,.035);
+}
+.workspace-context {
+  background: linear-gradient(180deg,#1b171c,#151116 70%);
+}
+.admin-dashboard-metrics > * {
+  border-radius: 12px;
+  min-width: 0;
+  background-color: #19161b;
+}
+.student-current-course {
+  border-radius: 12px;
+}
+.workspace-message-shell {
+  border-radius: 12px;
+}
+.conversation-button {
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+@media (max-width: 639px) {
+  .workspace-main :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+    font-size: 16px;
+  }
+  .workspace-main [data-workspace-panel] {
+    overflow-wrap: anywhere;
+  }
+}
