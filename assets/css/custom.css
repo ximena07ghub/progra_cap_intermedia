@@ -471,3 +471,58 @@ header.sticky input[type="search"]::placeholder {
     overflow-wrap: anywhere;
   }
 }
+
+/* Refresh: continuidad editorial en la experiencia pública y el aula. */
+main > section:not(.aulago-classroom-shell) h1,
+main > section:not(.aulago-classroom-shell) h2 {
+  text-wrap: balance;
+  line-height: 1.05;
+}
+section:is([aria-labelledby="videos-title"],[aria-labelledby="how-it-works-title"],[aria-labelledby="learning-modes-title"],[aria-labelledby="testimonials-title"]) :is(.text-white\/30,.text-white\/32,.text-white\/35,.text-white\/45,.text-white\/58) {
+  color: #aaa1a7;
+}
+section[aria-labelledby="videos-title"] iframe {
+  border-radius: 12px;
+}
+section[aria-labelledby="testimonials-title"] article {
+  background: linear-gradient(145deg,#231e24,#19161b);
+}
+footer :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45) {
+  color: #aaa1a7;
+}
+#como-funciona, #cursos-destacados {
+  scroll-margin-top: 88px;
+}
+.aulago-classroom-shell .aulago-classroom-breadcrumb {
+  color: #aaa1a7;
+}
+.aulago-classroom-shell :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45) {
+  color: #aaa1a7;
+}
+.aulago-classroom-shell .aulago-classroom-lesson {
+  min-width: 0;
+  background: linear-gradient(155deg,#19161b,#151116);
+}
+.aulago-classroom-shell .aulago-classroom-level-row {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.aulago-classroom-shell .aulago-classroom-level-row.is-current {
+  box-shadow: inset 3px 0 0 #e88950;
+}
+.aulago-classroom-shell .aulago-classroom-video {
+  box-shadow: 0 12px 28px rgba(0,0,0,.24);
+}
+.aulago-classroom-shell .aulago-classroom-actions {
+  background-color: rgba(245,240,232,.025);
+}
+@media (max-width: 639px) {
+  .aulago-classroom-shell.aulago-classroom-shell {
+    padding-inline: 16px;
+  }
+  .aulago-classroom-shell .aulago-classroom-lesson {
+    padding: 16px;
+  }
+  .aulago-classroom-shell .aulago-classroom-level-row {
+    gap: 8px;
+  }
+}
