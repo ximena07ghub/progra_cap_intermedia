@@ -1,3 +1,9 @@
+<?php
+$heroCategoryCount = count(categories());
+$heroCourseCount = count(courses());
+$heroRating = home_public_rating_summary();
+$heroHasRating = (int) ($heroRating['total'] ?? 0) > 0 && isset($heroRating['promedio']);
+?>
 <section class="relative isolate overflow-hidden border-b border-white/10 bg-aula-bg" aria-labelledby="home-hero-title">
   <div class="pointer-events-none absolute inset-0 -z-10">
     <div class="absolute -left-28 top-20 h-72 w-72 rounded-full bg-brand-magenta/[0.07] blur-3xl"></div>
@@ -36,16 +42,16 @@
 
         <div class="mt-11 grid max-w-lg grid-cols-3 gap-5 border-t border-white/10 pt-6">
           <div>
-            <strong class="block text-2xl font-semibold text-aula-cream">12</strong>
+            <strong class="block text-2xl font-semibold text-aula-cream"><?= e($heroCategoryCount) ?></strong>
             <span class="mt-1 block text-[11px] leading-5 text-white/35">categorías</span>
           </div>
           <div>
-            <strong class="block text-2xl font-semibold text-[#79b8c7]">24+</strong>
-            <span class="mt-1 block text-[11px] leading-5 text-white/35">rutas</span>
+            <strong class="block text-2xl font-semibold text-[#79b8c7]"><?= e($heroCourseCount) ?></strong>
+            <span class="mt-1 block text-[11px] leading-5 text-white/35">cursos publicados</span>
           </div>
           <div>
-            <strong class="block text-2xl font-semibold text-aula-orange-soft">4.9</strong>
-            <span class="mt-1 block text-[11px] leading-5 text-white/35">valoración</span>
+            <strong class="block text-2xl font-semibold text-aula-orange-soft"><?= e($heroHasRating ? number_format((float) $heroRating['promedio'], 1) : '—') ?></strong>
+            <span class="mt-1 block text-[11px] leading-5 text-white/35"><?= $heroHasRating ? 'valoración' : 'Sin reseñas aún' ?></span>
           </div>
         </div>
       </div>
