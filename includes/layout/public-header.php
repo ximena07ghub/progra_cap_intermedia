@@ -19,6 +19,7 @@ $searchQuery = trim((string) ($_GET['q'] ?? ''));
         value="<?= e($searchQuery) ?>"
         type="search"
         placeholder="Buscar un curso"
+        aria-label="Buscar cursos"
         class="min-w-0 flex-1 border-b border-white/15 bg-transparent px-1 py-2 text-sm text-white outline-none transition placeholder:text-white/28 focus:border-aula-orange/60"
       >
       <button type="submit" class="border-b border-white/15 bg-transparent px-3 text-aula-orange-soft transition hover:text-aula-cream" aria-label="Buscar">↗</button>
@@ -66,6 +67,15 @@ $searchQuery = trim((string) ($_GET['q'] ?? ''));
       <?php else: ?>
         <a href="<?= e(url('login.php')) ?>" class="text-sm font-bold text-aula-orange-soft" data-menu-close>Iniciar sesión</a>
       <?php endif; ?>
+      <?php if (is_authenticated()): ?>
+        <a href="<?= e(role_account_url()) ?>" class="text-sm font-bold text-aula-orange-soft" data-menu-close>Mi cuenta</a>
+      <?php else: ?>
+        <a href="<?= e(url('registro.php')) ?>" class="text-sm font-bold text-aula-orange-soft" data-menu-close>Registrarse</a>
+      <?php endif; ?>
     </nav>
+    <form class="mt-5 flex gap-2 border-t border-white/10 pt-4" role="search" action="<?= e(url('buscar.php')) ?>" method="get">
+      <input type="search" name="q" value="<?= e($searchQuery) ?>" aria-label="Buscar cursos" placeholder="Buscar un curso" class="min-w-0 flex-1 border-b border-white/15 bg-transparent py-2 text-sm text-aula-cream">
+      <button type="submit" class="rounded-full bg-aula-orange px-4 py-2 text-sm font-bold text-aula-bg">Buscar</button>
+    </form>
   </div>
 </header>
