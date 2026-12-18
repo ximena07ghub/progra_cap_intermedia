@@ -240,3 +240,30 @@ body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Refresh: accesibilidad sin alterar la identidad ni la estructura existente. */
+:root {
+  --aula-focus: #efb38d;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--aula-focus);
+  outline-offset: 3px;
+}
+
+:where(input, select, textarea) {
+  accent-color: #e88950;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
