@@ -649,3 +649,36 @@ footer :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45) {
   color: #aaa1a7;
   background: rgba(170,161,167,.10);
 }
+
+/* Navegación y acciones prioritarias del espacio académico. */
+[data-workspace] > section > header [data-workspace-link="crear"] {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.instructor-recent-course {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.instructor-recent-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid rgba(232,137,80,.3);
+  border-radius: 8px;
+  color: #efb38d;
+  font-size: 12px;
+  font-weight: 700;
+}
+.instructor-recent-action:hover {
+  background: rgba(232,137,80,.1);
+}
+@media (max-width: 1023px) {
+  .workspace-nav:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+  }
+}
