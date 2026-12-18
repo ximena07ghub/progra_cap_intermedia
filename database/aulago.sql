@@ -295,3 +295,15 @@ show tables;
 select * from roles;
 
 
+-- ---
+
+
+USE aulago;
+
+ALTER TABLE resenas
+    ADD COLUMN motivo_moderacion VARCHAR(500) NULL,
+    ADD COLUMN id_moderador INT UNSIGNED NULL,
+    ADD COLUMN fecha_moderacion DATETIME NULL,
+    ADD CONSTRAINT fk_resenas_moderador
+        FOREIGN KEY (id_moderador)
+        REFERENCES usuarios(id_usuario);
