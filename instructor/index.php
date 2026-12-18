@@ -257,6 +257,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
             <section
                 data-workspace-panel="dashboard"
+                data-instructor-dashboard
                 data-title="Dashboard"
                 data-eyebrow="Actividad del instructor"
             >
@@ -366,6 +367,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
             <section
                 data-workspace-panel="cursos"
+                data-instructor-courses
                 data-title="Mis cursos"
                 data-eyebrow="Contenido y publicación"
                 hidden
@@ -429,7 +431,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
                                         <span class="text-white/25">·</span>
 
-                                        <span class="text-aula-orange-soft">
+                                        <span class="text-aula-orange-soft" data-course-state="<?= e($curso['estado']) ?>">
                                             <?= e($curso['estado']) ?>
                                         </span>
 
