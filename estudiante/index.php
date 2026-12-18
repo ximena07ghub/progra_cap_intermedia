@@ -274,44 +274,8 @@ require PROJECT_ROOT . '/includes/layout/head.php';
           <a href="#cursos" data-workspace-link="cursos" class="inline-flex min-h-11 items-center justify-center border border-white/10 px-5 text-xs font-extrabold text-white/60 transition hover:border-aula-orange/35 hover:text-aula-orange-soft">Ver catálogo completo</a>
         </div>
 
-        <section class="mt-6">
-          <div class="flex items-end justify-between gap-4">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-aula-green">Cursos en progreso</p>
-              <h2 class="mt-2 font-editorial text-2xl font-semibold sm:text-3xl">Elige dónde continuar.</h2>
-            </div>
-            <span class="hidden text-xs text-white/30 sm:block">Progreso guardado en tu cuenta</span>
-          </div>
-
-          <div class="mt-4 grid gap-3 md:grid-cols-3" data-dashboard-course-list>
-            <?php foreach ($enrolled as $index => $course): ?>
-              <button
-                type="button"
-                class="dashboard-course-option group grid min-w-0 grid-cols-[72px_minmax(0,1fr)] gap-3 border border-white/10 bg-white/[0.015] p-3 text-left transition hover:border-aula-green/35 hover:bg-white/[0.025] <?= $index === 0 ? 'is-current' : '' ?>"
-                data-dashboard-course
-                data-course-title="<?= e($course['title']) ?>"
-                data-course-category="<?= e($course['category']) ?>"
-                data-course-level="<?= e($course['level']) ?>"
-                data-course-image="<?= e(course_image_url($course)) ?>"
-                data-course-progress="<?= e($course['progress']) ?>"
-                data-course-next="<?= e($course['nextLesson']) ?>"
-                data-course-description="<?= e($course['description']) ?>"
-                data-course-href="<?= e(url('curso.php?slug=' . rawurlencode($course['slug']))) ?>"
-              >
-                <img src="<?= e(course_image_url($course)) ?>" alt="" class="h-[72px] w-[72px] object-cover opacity-75 transition group-hover:opacity-95">
-                <span class="min-w-0 self-center">
-                  <span class="block truncate text-[9px] font-bold uppercase tracking-[0.1em] text-aula-green"><?= e($course['category']) ?> · <?= e($course['level']) ?></span>
-                  <strong class="mt-1 block truncate text-sm text-white/80"><?= e($course['title']) ?></strong>
-                  <span class="mt-2 flex items-center gap-2"><span class="h-1 flex-1 overflow-hidden bg-white/[0.07]"><span class="block h-full bg-aula-orange" style="width: <?= e($course['progress']) ?>%"></span></span><small class="text-[10px] font-bold text-aula-orange-soft"><?= e($course['progress']) ?>%</small></span>
-                </span>
-              </button>
-            <?php endforeach; ?>
-          </div>
-          <p class="mt-3 hidden text-xs text-aula-orange-soft" data-dashboard-empty>No encontramos coincidencias en tus cursos activos.</p>
-        </section>
-
         <?php if ($currentCourse): ?>
-        <section class="mt-7 grid gap-5 xl:grid-cols-[1.08fr_.92fr]" data-dashboard-focus>
+        <section class="mt-6 grid gap-5 xl:grid-cols-[1.08fr_.92fr]" data-dashboard-focus>
           <article class="border border-white/10 bg-white/[0.015]">
             <div class="relative aspect-[16/9] overflow-hidden bg-aula-green-dark">
               <img src="<?= e(course_image_url($currentCourse)) ?>" alt="<?= e($currentCourse['title']) ?>" class="h-full w-full object-cover opacity-65" data-dashboard-focus-image>
@@ -350,6 +314,42 @@ require PROJECT_ROOT . '/includes/layout/head.php';
           </aside>
         </section>
         <?php endif; ?>
+        <section class="mt-6">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-aula-green">Cursos en progreso</p>
+              <h2 class="mt-2 font-editorial text-2xl font-semibold sm:text-3xl">Elige dónde continuar.</h2>
+            </div>
+            <span class="hidden text-xs text-white/30 sm:block">Progreso guardado en tu cuenta</span>
+          </div>
+
+          <div class="mt-4 grid gap-3 md:grid-cols-3" data-dashboard-course-list>
+            <?php foreach ($enrolled as $index => $course): ?>
+              <button
+                type="button"
+                class="dashboard-course-option group grid min-w-0 grid-cols-[72px_minmax(0,1fr)] gap-3 border border-white/10 bg-white/[0.015] p-3 text-left transition hover:border-aula-green/35 hover:bg-white/[0.025] <?= $index === 0 ? 'is-current' : '' ?>"
+                data-dashboard-course
+                data-course-title="<?= e($course['title']) ?>"
+                data-course-category="<?= e($course['category']) ?>"
+                data-course-level="<?= e($course['level']) ?>"
+                data-course-image="<?= e(course_image_url($course)) ?>"
+                data-course-progress="<?= e($course['progress']) ?>"
+                data-course-next="<?= e($course['nextLesson']) ?>"
+                data-course-description="<?= e($course['description']) ?>"
+                data-course-href="<?= e(url('curso.php?slug=' . rawurlencode($course['slug']))) ?>"
+              >
+                <img src="<?= e(course_image_url($course)) ?>" alt="" class="h-[72px] w-[72px] object-cover opacity-75 transition group-hover:opacity-95">
+                <span class="min-w-0 self-center">
+                  <span class="block truncate text-[9px] font-bold uppercase tracking-[0.1em] text-aula-green"><?= e($course['category']) ?> · <?= e($course['level']) ?></span>
+                  <strong class="mt-1 block truncate text-sm text-white/80"><?= e($course['title']) ?></strong>
+                  <span class="mt-2 flex items-center gap-2"><span class="h-1 flex-1 overflow-hidden bg-white/[0.07]"><span class="block h-full bg-aula-orange" style="width: <?= e($course['progress']) ?>%"></span></span><small class="text-[10px] font-bold text-aula-orange-soft"><?= e($course['progress']) ?>%</small></span>
+                </span>
+              </button>
+            <?php endforeach; ?>
+          </div>
+          <p class="mt-3 hidden text-xs text-aula-orange-soft" data-dashboard-empty>No encontramos coincidencias en tus cursos activos.</p>
+        </section>
+
       </section>
 
       <section data-workspace-panel="cursos" data-title="Todos los cursos" data-eyebrow="Catálogo dentro de tu espacio" hidden>
