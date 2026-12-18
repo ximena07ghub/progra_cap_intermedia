@@ -13,11 +13,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const first = panels[0]?.dataset.workspacePanel || 'dashboard'
   const validIds = new Set(panels.map((panel) => panel.dataset.workspacePanel))
 
+  const setMenu = (open) => {
+    nav?.classList.toggle('hidden', !open)
+    menuToggle?.setAttribute('aria-expanded', String(open))
+  }
+
   const activate = (requested) => {
     const id = validIds.has(requested) ? requested : first
     panels.forEach((panel) => { panel.hidden = panel.dataset.workspacePanel !== id })
     links.forEach((link) => {
-      const active = link.dataset.workspaceLink === id
+      const active = link.dataset.workspaceLink === id || (link.classList.contains('workspace-nav-link') && link.dataset.workspaceLink === 'cursos' && /^(editar|contenido)-/.test(id))
       link.classList.toggle('is-active', active)
       link.setAttribute('aria-current', active ? 'page' : 'false')
     })
@@ -27,21 +32,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (eyebrow && activePanel?.dataset.eyebrow) eyebrow.textContent = activePanel.dataset.eyebrow
 
     if (main) main.scrollTop = 0
-    if (window.innerWidth < 1024 && nav) nav.classList.add('hidden')
+    if (window.innerWidth < 1024) setMenu(false)
   }
 
-  links.forEach((link) => link.addEventListener('click', () => {
+  links.forEach((link) => link.addEventListener('click', (event) => {
     const id = link.dataset.workspaceLink
-    if (!id) return
-    activate(id)
+    if (!validIds.has(id) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (location.hash !== '#' + id) location.hash = id
+    else activate(id)
   }))
 
-  menuToggle?.addEventListener('click', () => nav?.classList.toggle('hidden'))
+  menuToggle?.addEventListener('click', () => setMenu(nav?.classList.contains('hidden')))
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && window.innerWidth < 1024 && nav && !nav.classList.contains('hidden')) {
+      setMenu(false)
+      menuToggle?.focus()
+    }
+  })
 
   window.addEventListener('hashchange', () => activate(location.hash.replace('#', '')))
   activate(location.hash.replace('#', '') || first)
 
-  /* Dashboard del estudiante: simula el último curso abierto hasta conectar MySQL. */
+  /* Dashboard del estudiante: selección de cursos renderizados por PHP. */
   const dashboard = root.querySelector('[data-student-dashboard]')
   if (dashboard) {
     const courseButtons = Array.from(dashboard.querySelectorAll('[data-dashboard-course]'))
