@@ -267,3 +267,75 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Refresh: componentes públicos, conservando los tokens originales. */
+[data-course-card] {
+  height: 100%;
+  background: #19161b;
+}
+[data-course-card] > a {
+  display: flex;
+  flex-direction: column;
+}
+[data-course-card] > a > div:first-child {
+  flex-shrink: 0;
+}
+[data-course-card] > a > div:last-child {
+  flex: 1;
+  height: auto;
+  min-width: 0;
+}
+[data-course-card] h3 {
+  overflow-wrap: anywhere;
+}
+[data-course-card] p {
+  color: #d9d0ca;
+}
+[data-course-card] > a > div:last-child > div {
+  color: #aaa1a7;
+}
+[data-course-card] :is(.text-white\/30, .text-white\/35, .text-white\/40) {
+  color: #aaa1a7;
+}
+[data-course-card] > a > div:last-child > div:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+[data-course-card] > a > div:last-child > div:nth-last-child(2) {
+  margin-bottom: 1.25rem;
+}
+[data-course-card]:focus-within {
+  outline: 2px solid #efb38d;
+  outline-offset: 3px;
+}
+[data-course-card] > a:focus-visible {
+  outline-offset: -3px;
+}
+#home-hero-title {
+  text-wrap: balance;
+  line-height: 1.02;
+}
+#home-hero-title + p {
+  color: #d9d0ca;
+}
+section[aria-labelledby="home-hero-title"] .text-white\/35 {
+  color: #aaa1a7;
+}
+header[role="banner"] input[type="search"]::placeholder,
+header.sticky input[type="search"]::placeholder {
+  color: #aaa1a7;
+}
+@media (max-width: 767px) {
+  section[aria-labelledby="home-hero-title"] > .grid {
+    min-height: auto;
+  }
+  #home-hero-title {
+    font-size: clamp(2.65rem, 8vw, 3.75rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-course-card]:hover,
+  [data-course-card]:hover img {
+    transform: none;
+  }
+}
