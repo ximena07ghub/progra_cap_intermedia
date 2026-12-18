@@ -15,7 +15,7 @@ $initialCourse = $featuredCourses[1] ?? $featuredCourses[0] ?? null;
         </h2>
       </div>
       <p class="max-w-md text-sm leading-7 text-white/45 lg:justify-self-end">
-        Recorre la colección completa sin que el carrusel se detenga. La ficha de la derecha siempre corresponde al curso centrado.
+        Desliza entre los cursos y descubre lo que cada uno puede aportar a tu aprendizaje.
       </p>
     </div>
 
@@ -33,7 +33,7 @@ $initialCourse = $featuredCourses[1] ?? $featuredCourses[0] ?? null;
                 data-course-instructor="<?= e($course['instructor']) ?>"
                 data-course-wellbeing="<?= e($course['wellbeingFocus']) ?>"
                 data-course-duration="<?= e($course['duration']) ?>"
-                data-course-rating="<?= e((int) ($course['reviews'] ?? 0) > 0 ? number_format((float) $course['rating'], 1) : 'Sin reseñas') ?>"
+                data-course-rating="<?= e((int) ($course['reviews'] ?? 0) > 0 ? '★ ' . number_format((float) $course['rating'], 1) : 'Sin reseñas') ?>"
                 data-course-href="<?= e(url('curso.php?slug=' . rawurlencode($course['slug']))) ?>"
               >
                 <article class="course-carousel-card group block w-full overflow-hidden rounded-[1.15rem] border border-white/10 bg-aula-surface text-left shadow-aula transition duration-300 hover:border-white/20">
@@ -68,12 +68,12 @@ $initialCourse = $featuredCourses[1] ?? $featuredCourses[0] ?? null;
 
         <div class="mt-5 flex items-center justify-center gap-4">
           <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.02] text-aula-cream transition hover:border-aula-orange/60 hover:bg-white/[0.04]" aria-label="Curso anterior" data-carousel-prev>←</button>
-          <span class="min-w-16 text-center text-xs font-bold text-white/35" data-carousel-counter>02 / <?= e(str_pad((string) count($featuredCourses), 2, '0', STR_PAD_LEFT)) ?></span>
+          <span class="min-w-16 text-center text-xs font-bold text-white/35" data-carousel-counter><?= e(count($featuredCourses) > 1 ? '02' : '01') ?> / <?= e(str_pad((string) count($featuredCourses), 2, '0', STR_PAD_LEFT)) ?></span>
           <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.02] text-aula-cream transition hover:border-aula-orange/60 hover:bg-white/[0.04]" aria-label="Curso siguiente" data-carousel-next>→</button>
         </div>
       </div>
 
-      <aside class="course-carousel-detail relative z-10 border border-white/10 bg-[#1b171c]/95 p-7 backdrop-blur lg:p-8" aria-live="polite">
+      <aside class="course-carousel-detail relative z-10 border border-white/10 bg-[#1b171c]/95 p-7 backdrop-blur lg:p-8" aria-live="polite" aria-atomic="true">
         <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#79b8c7]">Curso seleccionado</p>
         <h3 class="mt-4 font-editorial text-3xl font-semibold leading-tight text-aula-cream" data-course-detail="title"><?= e($initialCourse['title']) ?></h3>
         <p class="mt-5 text-sm leading-7 text-white/55" data-course-detail="description"><?= e($initialCourse['description']) ?></p>
@@ -82,7 +82,7 @@ $initialCourse = $featuredCourses[1] ?? $featuredCourses[0] ?? null;
           <div class="flex justify-between gap-5"><span class="text-white/35">Instructor</span><span class="text-right font-semibold text-white/75" data-course-detail="instructor"><?= e($initialCourse['instructor']) ?></span></div>
           <div class="flex justify-between gap-5"><span class="text-white/35">Bienestar relacionado</span><span class="max-w-[12rem] text-right font-semibold text-white/75" data-course-detail="wellbeing"><?= e($initialCourse['wellbeingFocus']) ?></span></div>
         </div>
-        <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs"><span class="text-white/35" data-course-detail="duration"><?= e($initialCourse['duration']) ?></span><span class="font-bold text-aula-yellow"><?php if ((int) ($initialCourse['reviews'] ?? 0) > 0): ?>★ <span data-course-detail="rating"><?= e(number_format((float) $initialCourse['rating'], 1)) ?></span><?php else: ?><span class="text-white/35" data-course-detail="rating">Sin reseñas</span><?php endif; ?></span></div>
+        <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs"><span class="text-white/35" data-course-detail="duration"><?= e($initialCourse['duration']) ?></span><span class="font-bold text-aula-yellow"><span data-course-detail="rating"><?= e((int) ($initialCourse['reviews'] ?? 0) > 0 ? '★ ' . number_format((float) $initialCourse['rating'], 1) : 'Sin reseñas') ?></span></span></div>
         <a href="<?= e(url('curso.php?slug=' . rawurlencode($initialCourse['slug']))) ?>" data-course-detail="href" class="mt-7 inline-flex min-h-12 w-full items-center justify-center border border-aula-orange/60 bg-aula-orange/10 px-5 text-sm font-bold text-aula-orange-soft transition hover:bg-aula-orange hover:text-aula-bg">
           Conocer el curso
         </a>
