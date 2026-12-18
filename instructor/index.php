@@ -338,8 +338,9 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
                         <?php foreach (array_slice($cursos, 0, 5) as $curso): ?>
 
-                            <article class="py-4">
+                            <article class="instructor-recent-course py-4">
 
+                                <div class="min-w-0">
                                 <strong class="block">
                                     <?= e($curso['titulo']) ?>
                                 </strong>
@@ -353,6 +354,8 @@ require PROJECT_ROOT . '/includes/layout/head.php';
                                     estudiantes
                                 </span>
 
+                            </div>
+                                <a href="#contenido-<?= e($curso['id_curso']) ?>" data-workspace-link="contenido-<?= e($curso['id_curso']) ?>" class="instructor-recent-action">Gestionar contenido →</a>
                             </article>
 
                         <?php endforeach; ?>
