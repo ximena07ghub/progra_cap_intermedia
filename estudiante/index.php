@@ -352,7 +352,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
       </section>
 
-      <section data-workspace-panel="cursos" data-title="Todos los cursos" data-eyebrow="Catálogo dentro de tu espacio" hidden>
+      <section data-workspace-panel="cursos" data-title="Mis cursos y catálogo" data-eyebrow="Catálogo dentro de tu espacio" hidden>
         <div class="mb-6 max-w-2xl"><p class="text-sm leading-7 text-white/45">Consulta toda la colección sin abandonar tu workspace. Los cursos inscritos muestran tu avance y el resto puede comprarse directamente desde aquí.</p></div>
 
         <?php if ($paymentState === 'success'): ?>
@@ -367,9 +367,12 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
         <div class="border-t border-white/10">
           <?php $enrolledBySlug = array_column($enrolled, null, 'slug'); ?>
-          <?php foreach ($allCourses as $course): ?>
+          <?php foreach ([true, false] as $showOwned): ?>
+<h2 class="course-group-heading"><?= $showOwned ? 'Mi aprendizaje' : 'Explorar cursos' ?></h2>
+<?php foreach ($allCourses as $course): ?>
             <?php
               $owned = $enrolledBySlug[$course['slug']] ?? null;
+              if ((bool) $owned !== $showOwned) continue;
               $priceInfo = course_price_info($course);
               $justPurchased = $purchasedSlug !== '' && $purchasedSlug === $course['slug'] && in_array($paymentState, ['success', 'free'], true);
             ?>
@@ -397,6 +400,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
                 <?php endif; ?>
               </div>
             </article>
+          <?php endforeach; ?>
           <?php endforeach; ?>
         </div>
       </section>
