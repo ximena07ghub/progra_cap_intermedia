@@ -365,10 +365,15 @@ require PROJECT_ROOT . '/includes/layout/head.php';
           <div class="mb-6 border border-aula-yellow/30 bg-aula-yellow/10 px-5 py-4 text-sm text-aula-yellow">No pudimos relacionar la respuesta del pago con una orden pendiente. Revisa el curso e inténtalo nuevamente.</div>
         <?php endif; ?>
 
-        <div class="border-t border-white/10">
+        <div class="course-filter-toolbar" data-course-filter-toolbar>
+          <label>Buscar cursos <input type="search" data-course-search placeholder="Título o categoría"></label>
+          <label>Mostrar <select data-course-status><option value="all">Todos</option><option value="active">En progreso</option><option value="done">Completados</option><option value="catalog">Por descubrir</option></select></label>
+        </div>
+        <p hidden data-course-no-results role="status">No encontramos cursos con estos filtros.</p>
+        <div class="border-t border-white/10" data-course-filter-list>
           <?php $enrolledBySlug = array_column($enrolled, null, 'slug'); ?>
           <?php foreach ([true, false] as $showOwned): ?>
-<h2 class="course-group-heading"><?= $showOwned ? 'Mi aprendizaje' : 'Explorar cursos' ?></h2>
+<h2 class="course-group-heading" data-course-group="<?= $showOwned ? 'owned' : 'catalog' ?>"><?= $showOwned ? 'Mi aprendizaje' : 'Explorar cursos' ?></h2>
 <?php foreach ($allCourses as $course): ?>
             <?php
               $owned = $enrolledBySlug[$course['slug']] ?? null;
@@ -376,7 +381,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
               $priceInfo = course_price_info($course);
               $justPurchased = $purchasedSlug !== '' && $purchasedSlug === $course['slug'] && in_array($paymentState, ['success', 'free'], true);
             ?>
-            <article class="grid gap-4 border-b border-white/10 py-5 md:grid-cols-[92px_minmax(0,1fr)_auto] md:items-center <?= $justPurchased ? 'px-3' : '' ?>" <?= $justPurchased ? 'style="background-color:rgba(142,182,123,.045)"' : '' ?>">
+            <article data-course-filter-item data-course-status="<?= !$owned ? 'catalog' : ((int) $owned['progress'] >= 100 ? 'done' : 'active') ?>" data-course-search-text="<?= e($course['title'] . ' ' . $course['category']) ?>" class="grid gap-4 border-b border-white/10 py-5 md:grid-cols-[92px_minmax(0,1fr)_auto] md:items-center <?= $justPurchased ? 'px-3' : '' ?>" <?= $justPurchased ? 'style="background-color:rgba(142,182,123,.045)"' : '' ?>">
               <img src="<?= e(course_image_url($course)) ?>" alt="<?= e($course['title']) ?>" class="h-20 w-full object-cover opacity-75 md:w-[92px]">
               <div class="min-w-0"><div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.1em]"><span class="text-aula-green"><?= e($course['category']) ?></span><span class="text-white/25">·</span><span class="text-white/35"><?= e($course['level']) ?></span><?php if ($justPurchased): ?><span class="text-aula-orange-soft">· NUEVO</span><?php endif; ?></div><h3 class="mt-2 font-editorial text-xl font-semibold text-white/85"><?= e($course['title']) ?></h3><p class="mt-1 line-clamp-1 text-xs text-white/35"><?= e($course['accent']) ?> · <?= e($course['instructor']) ?></p><div class="mt-2 flex flex-wrap gap-4 text-[11px] text-white/30"><span>★ <?= e($course['rating']) ?></span><span><?= e($course['duration']) ?></span><span><?= e(number_format((int) $course['students'])) ?> estudiantes</span></div></div>
               <div class="md:text-right">
