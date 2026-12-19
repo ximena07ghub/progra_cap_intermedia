@@ -198,3 +198,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeId) selectConversationWithCourse(activeId)
   })
 })
+
+document.querySelectorAll('[data-course-filter-toolbar]').forEach(toolbar => {
+  const panel = toolbar.closest('[data-workspace-panel]');
+  const search = toolbar.querySelector('[data-course-search]');
+  const status = toolbar.querySelector('[data-course-status]');
+  const items = Array.from(panel.querySelectorAll('[data-course-filter-item]'));
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const apply = () => {
+    const query = normalize(search.value);
+    items.forEach(item => {
+      item.hidden = !(normalize(item.dataset.courseSearchText).includes(query) &&
+        (status.value === 'all' || item.dataset.courseStatus === status.value));
+    });
+    panel.querySelectorAll('[data-course-group]').forEach(heading => {
+      heading.hidden = !items.some(item => !item.hidden &&
+        (heading.dataset.courseGroup === 'catalog' ? item.dataset.courseStatus === 'catalog' : item.dataset.courseStatus !== 'catalog'));
+    });
+    panel.querySelector('[data-course-no-results]').hidden = items.some(item => !item.hidden);
+  };
+  search.addEventListener('input', apply);
+  status.addEventListener('change', apply);
+  apply();
+});
