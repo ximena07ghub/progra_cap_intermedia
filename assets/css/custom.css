@@ -690,3 +690,14 @@ footer :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45) {
 .curriculum-lesson[open] > summary {color:#efb38d;}
 .curriculum-add > summary {color:#efb38d;font-weight:700;}
 .course-group-heading {font-size:1.4rem;font-weight:600;padding:24px 0 12px;color:#f5f0e8;}
+
+.course-filter-toolbar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:16px;margin:0 0 20px;padding:16px;background:#19161b;border:1px solid #40383e;border-radius:12px;}
+.course-filter-toolbar label {display:grid;gap:8px;color:#d9d0ca;font-size:12px;font-weight:600;}
+.course-filter-toolbar input,.course-filter-toolbar select {width:100%;min-height:44px;padding:10px 12px;background:#100d10;border:1px solid #51454e;border-radius:8px;color:#f5f0e8;}
+[data-course-no-results] {padding:24px;color:#aaa1a7;text-align:center;}
+.course-create-next {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px;background:#19161b;border-radius:12px;}
+.course-create-next p {flex:1 1 220px;font-size:13px;color:#d9d0ca;}
+.course-create-next button {border-radius:8px;min-height:44px;}
+.category-create-details {margin-top:20px;border-top:1px solid #40383e;padding-top:16px;}
+.category-create-details summary {cursor:pointer;color:#efb38d;font-size:13px;font-weight:600;}
+@media(max-width:600px){.course-filter-toolbar{grid-template-columns:1fr;}}
