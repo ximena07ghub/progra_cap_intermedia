@@ -107,10 +107,7 @@ class InstructorCursoController
         $imagen =
             $this->guardarImagen($archivo);
 
-        $estado =
-            ($datos['estado'] ?? '') === 'publicado'
-                ? 'publicado'
-                : 'borrador';
+        $estado = 'borrador';
 
         $idCurso = $this->modelo->crear(
             $idInstructor,
@@ -230,6 +227,19 @@ class InstructorCursoController
                 'mensaje' =>
                     'El curso no existe o no te pertenece.'
             ];
+        }
+
+        if ($estado === 'publicado') {
+            $hayLecciones = false;
+            foreach ($this->modelo->listarNiveles($idCurso, $idInstructor) as $nivel) {
+                if (!(int) $nivel['activo']) continue;
+                foreach ($nivel['lecciones'] as $leccion) {
+                    if ((int) $leccion['activo']) $hayLecciones = true;
+                }
+            }
+            if (!$hayLecciones) {
+                return ['exito' => false, 'mensaje' => 'Agrega al menos una lección activa antes de publicar.'];
+            }
         }
 
         $this->modelo->cambiarEstado(
