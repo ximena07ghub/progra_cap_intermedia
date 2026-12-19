@@ -682,3 +682,11 @@ footer :is(.text-white\/30,.text-white\/35,.text-white\/40,.text-white\/45) {
     flex-direction: column;
   }
 }
+
+.curriculum-level,.curriculum-lesson {border-radius:12px;background:#19161b;}
+.curriculum-level > summary,.curriculum-lesson > summary,.curriculum-add > summary {cursor:pointer;padding:16px;color:#f5f0e8;overflow-wrap:anywhere;}
+.curriculum-level > summary span {margin-left:12px;color:#aaa1a7;font-size:12px;}
+.curriculum-level[open] > summary {border-bottom:1px solid #40383e;color:#8eb67b;}
+.curriculum-lesson[open] > summary {color:#efb38d;}
+.curriculum-add > summary {color:#efb38d;font-weight:700;}
+.course-group-heading {font-size:1.4rem;font-weight:600;padding:24px 0 12px;color:#f5f0e8;}
