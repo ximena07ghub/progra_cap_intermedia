@@ -692,26 +692,9 @@ require PROJECT_ROOT . '/includes/layout/head.php';
 
             </section>
 
-            <div class="flex flex-wrap justify-end gap-3">
-
-                <button
-                    type="submit"
-                    name="estado"
-                    value="borrador"
-                    class="border border-white/10 px-4 py-3 text-xs font-bold"
-                >
-                    Crear como borrador
-                </button>
-
-                <button
-                    type="submit"
-                    name="estado"
-                    value="publicado"
-                    class="bg-aula-orange px-5 py-3 text-xs font-extrabold text-aula-bg"
-                >
-                    Crear y publicar
-                </button>
-
+            <div class="course-create-next">
+                <p>El curso se guardará como borrador. Después podrás organizar sus niveles y lecciones antes de publicarlo.</p>
+                <button type="submit" class="bg-aula-orange px-5 py-3 text-xs font-extrabold text-aula-bg">Guardar y agregar contenido →</button>
             </div>
 
         </form>
@@ -723,13 +706,14 @@ require PROJECT_ROOT . '/includes/layout/head.php';
             </p>
 
             <h2 class="mt-2 font-editorial text-2xl font-semibold">
-                ¿No existe la categoría?
+                ¿No encuentras una categoría adecuada?
             </h2>
 
             <p class="mt-3 text-sm leading-6 text-white/40">
-                Puedes crearla aquí. La categoría será global y podrá utilizarse en otros cursos de AulaGo.
+                Revisa primero las categorías disponibles. Crea una nueva únicamente si ninguna describe el tema de tu curso. Será compartida por todo AulaGo.
             </p>
 
+            <details class="category-create-details"><summary>Proponer una clasificación nueva</summary>
             <form
                 action="<?= e(url('actions/instructor_cursos.php')) ?>"
                 method="post"
@@ -785,7 +769,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
                     + Crear categoría
                 </button>
 
-            </form>
+            </form></details>
 
             <?php if ($categorias !== []): ?>
 
