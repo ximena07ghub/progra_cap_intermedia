@@ -947,7 +947,7 @@ require PROJECT_ROOT . '/includes/layout/head.php';
     <div class="mb-6 border border-white/10 p-5">
         <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-aula-green">Contenido del curso</p>
         <h2 class="mt-2 font-editorial text-3xl font-semibold"><?= e($curso['titulo']) ?></h2>
-        <p class="mt-2 text-sm text-white/35">Organiza el curso por niveles. Dentro de cada nivel agrega las lecciones que completará el estudiante.</p>
+        <p class="mt-2 text-sm text-white/35">1. Crea un nivel (un grupo de temas). 2. Abre el nivel y agrega sus lecciones. 3. Guarda los cambios antes de publicar.</p>
     </div>
 
     <?php if ($contenidos[(int) $curso['id_curso']] === []): ?>
@@ -965,7 +965,8 @@ require PROJECT_ROOT . '/includes/layout/head.php';
         </form>
     <?php else: ?>
         <?php foreach ($contenidos[(int) $curso['id_curso']] as $nivel): ?>
-            <article class="mb-6 border border-white/10">
+            <details class="curriculum-level mb-6 border border-white/10" <?= (int) $nivel['orden'] === 1 ? 'open' : '' ?>>
+                <summary><strong>Nivel <?= e($nivel['orden']) ?> · <?= e($nivel['titulo']) ?></strong><span><?= e(count($nivel['lecciones'])) ?> lecciones</span></summary>
                 <form action="<?= e(url('actions/instructor_cursos.php')) ?>" method="post">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="accion" value="guardar_contenido">
@@ -985,14 +986,14 @@ require PROJECT_ROOT . '/includes/layout/head.php';
                         <?php if ($nivel['lecciones'] === []): ?><p class="mt-3 border border-dashed border-white/10 p-4 text-sm text-white/30">Todavía no hay lecciones en este nivel.</p><?php endif; ?>
                         <div class="mt-4 space-y-4">
                             <?php foreach ($nivel['lecciones'] as $leccion): ?>
-                                <section class="border border-white/10 p-4">
+                                <details class="curriculum-lesson border border-white/10 p-4"><summary>Lección <?= e($leccion['orden']) ?> · <?= e($leccion['titulo']) ?></summary>
                                     <div class="flex justify-between gap-4"><strong class="text-xs text-aula-green">Lección <?= e($leccion['orden']) ?></strong><button type="submit" name="accion_secundaria" value="eliminar_leccion:<?= e($leccion['id_leccion']) ?>" formnovalidate onclick="return confirm('¿Eliminar esta lección y su progreso relacionado?');" class="text-xs text-red-300">Eliminar</button></div>
                                     <div class="mt-3 grid gap-3">
                                         <input name="lecciones[<?= e($leccion['id_leccion']) ?>][titulo]" value="<?= e($leccion['titulo']) ?>" maxlength="200" required class="min-h-11 border border-white/10 bg-aula-bg px-3">
                                         <textarea name="lecciones[<?= e($leccion['id_leccion']) ?>][contenido]" placeholder="Contenido de la lección" class="min-h-24 border border-white/10 bg-aula-bg p-3"><?= e($leccion['contenido'] ?? '') ?></textarea>
                                         <input type="url" name="lecciones[<?= e($leccion['id_leccion']) ?>][url_video]" value="<?= e($leccion['url_video'] ?? '') ?>" placeholder="URL del video (opcional)" class="min-h-11 border border-white/10 bg-aula-bg px-3">
                                     </div>
-                                </section>
+                                </details>
                             <?php endforeach; ?>
                         </div>
                         <button type="submit" class="mt-4 border border-aula-green/30 px-4 py-2 text-xs font-bold text-aula-green">Guardar cambios del nivel</button>
@@ -1004,15 +1005,15 @@ require PROJECT_ROOT . '/includes/layout/head.php';
                     <input type="hidden" name="accion" value="crear_leccion">
                     <input type="hidden" name="id_curso" value="<?= e($curso['id_curso']) ?>">
                     <input type="hidden" name="id_nivel" value="<?= e($nivel['id_nivel']) ?>">
-                    <h4 class="font-editorial text-xl font-semibold">Agregar lección al nivel <?= e($nivel['orden']) ?></h4>
+                    <details class="curriculum-add"><summary>+ Agregar lección a <?= e($nivel['titulo']) ?></summary>
                     <div class="mt-4 grid gap-3">
                         <input name="titulo" maxlength="200" required placeholder="Título de la lección" class="min-h-11 border border-white/10 bg-aula-bg px-3">
                         <textarea name="contenido" placeholder="Contenido que verá el estudiante" class="min-h-24 border border-white/10 bg-aula-bg p-3"></textarea>
                         <input type="url" name="url_video" placeholder="URL del video (opcional)" class="min-h-11 border border-white/10 bg-aula-bg px-3">
                     </div>
-                    <button type="submit" class="mt-4 text-xs font-bold text-aula-green">+ Agregar lección</button>
+                    <button type="submit" class="mt-4 text-xs font-bold text-aula-green">Guardar nueva lección</button></details>
                 </form>
-            </article>
+            </details>
         <?php endforeach; ?>
 
         <form action="<?= e(url('actions/instructor_cursos.php')) ?>" method="post" class="mt-8 border border-dashed border-white/10 p-5">
